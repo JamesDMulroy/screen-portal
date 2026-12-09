@@ -247,13 +247,13 @@
 
   function listDir(p) {
     curPath = p;
-    pathEl.textContent = p;
+    pathEl.textContent = '‎' + p + '‎'; // marks keep the leading slash in place in the right-to-left box
     messageRow('Loading…');
     fetch('/api/files?path=' + encodeURIComponent(p), { credentials: 'same-origin', cache: 'no-store' })
       .then(readJson)
       .then(function (data) {
         curPath = data.path || p;
-        pathEl.textContent = curPath;
+        pathEl.textContent = '‎' + curPath + '‎';
         renderDir(curPath, data.entries || []);
       })
       .catch(function (e) { messageRow(e.message); });

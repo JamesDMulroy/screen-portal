@@ -20,19 +20,22 @@ anything else that offers VNC, RDP or SSH.
 - Two-way text clipboard (the browser asks for clipboard permission).
 - Ctrl+Alt+Del button and full-screen button.
 - File panel: browse a folder on the device, download files, upload by button or
-  by dragging files onto the page. Confined to one folder you choose.
+  by dragging files onto the page. Confined to one folder you choose. Uploads go
+  to the folder open in the panel, or to the upload folder when it is closed.
 - One account, bcrypt password hash, signed session cookie, sign-in throttling.
 - Works from a 320 px phone to a 4K monitor.
 
 ## What has been tested, and what has not
 
 - **VNC** ran in production with guacd 1.5.5 against a Windows PC (TightVNC).
-- **RDP and SSH** use the same mechanism, and the automated tests prove the
-  settings reach guacd. They have **not** been run against a real RDP or SSH
-  device yet.
-- The guacd unit in `deploy/systemd` names the `guacamole/guacd:1.6.0` image
-  with hardening flags. That exact unit has **not** been run; the production
-  setup used 1.5.5 with plain flags. Test it before you rely on it.
+- **SSH and SFTP file transfer** ran against a Linux device (OpenSSH) with
+  guacd 1.6.0: terminal session, folder listing, download and upload.
+- **RDP** uses the same mechanism, and the automated tests prove the settings
+  reach guacd. It has **not** been run against a real RDP device yet.
+- The guacd command in `deploy/systemd` (image `guacamole/guacd:1.6.0`, the
+  hardening flags and `--entrypoint`) ran under Podman. The unit file itself,
+  which calls Docker, has **not** been run. After starting it, check that guacd
+  listens on 127.0.0.1 only: `ss -ltnp | grep 4822`.
 - The automated tests (`npm test`) use a stand-in guacd and a stand-in SFTP
   server. They cover sign-in, sessions, headers, the WebSocket checks and the
   file-transfer rules. They do not draw a real screen.

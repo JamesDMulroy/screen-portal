@@ -188,8 +188,8 @@ function fakeSftp(store, calls) {
       return { isDirectory: false, size: store[p].length };
     },
     async get(p, out) { out.end(store[p]); },
-    put(stream, remote) {
-      calls.push(['put', remote]);
+    put(stream, remote, options) {
+      calls.push(['put', remote, options && options.writeStreamOptions && options.writeStreamOptions.mode]);
       return new Promise((resolve, reject) => {
         const chunks = [];
         stream.pipe(new PassThrough()).on('data', (c) => chunks.push(c))
@@ -244,6 +244,7 @@ test('file transfer: list, download, upload, limits and confinement', async (t) 
   assert.equal(up.status, 200);
   assert.deepEqual((await up.json()).uploaded, ['up.txt']);
   assert.equal(store['/home/u/Uploads/up.txt'].toString(), 'data!'); // the name's folders are dropped
+  assert.deepEqual(calls.find((c) => c[0] === 'put'), ['put', '/home/u/Uploads/up.txt', 0o644]); // not world-writable
 
   const upOut = await fetch(p.base + '/api/upload?dir=/etc', { method: 'POST', headers: { ...auth, Origin: p.base }, body: form() });
   assert.equal(upOut.status, 400);
