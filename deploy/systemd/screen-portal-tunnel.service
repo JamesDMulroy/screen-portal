@@ -1,0 +1,32 @@
+[Unit]
+Description=screen-portal tunnel (optional: SSH port forward to a device that is not directly reachable)
+After=network-online.target
+Wants=network-online.target
+
+# Use this when the device is behind NAT or a firewall and you can reach it by
+# SSH (directly, through a jump host, or through a ProxyCommand such as
+# "cloudflared access ssh"). It brings the device's screen port (and its SSH
+# port for file transfer) to loopback on the portal host. Then set
+#   REMOTE_HOST=127.0.0.1  REMOTE_PORT=5900
+#   SFTP_HOST=127.0.0.1    SFTP_PORT=2222
+# Replace DEVICE_HOST, DEVICE_USER and the ports to match your device.
+
+[Service]
+User=screen-portal
+Group=screen-portal
+ExecStart=/usr/bin/ssh -N \
+  -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 \
+  -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/etc/screen-portal/known_hosts \
+  -o BatchMode=yes -i /etc/screen-portal/tunnel_key \
+  -L 127.0.0.1:5900:127.0.0.1:5900 \
+  -L 127.0.0.1:2222:127.0.0.1:22 \
+  DEVICE_USER@DEVICE_HOST
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

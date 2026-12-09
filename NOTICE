@@ -1,0 +1,11 @@
+screen-portal
+Copyright 2026 James Mulroy
+Licensed under the MIT License (see LICENSE).
+
+Third-party file included in this repository:
+
+static/assets/guacamole-common.js is the browser client library of
+Apache Guacamole (https://guacamole.apache.org/), version 1.5.0,
+Copyright The Apache Software Foundation, licensed under the
+Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt).
+It is included unmodified.

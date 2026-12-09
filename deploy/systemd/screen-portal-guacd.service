@@ -1,0 +1,21 @@
+[Unit]
+Description=screen-portal guacd (Apache Guacamole proxy daemon, loopback only)
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+# Host networking so guacd can reach a loopback tunnel to the device.
+# "-b 127.0.0.1" keeps guacd itself off every public interface: guacd has no
+# authentication of its own, so it must never be reachable from outside.
+# Check for a newer guacd tag before installing.
+ExecStartPre=-/usr/bin/docker rm -f screen-portal-guacd
+ExecStart=/usr/bin/docker run --rm --name screen-portal-guacd --network host \
+  --cap-drop ALL --security-opt no-new-privileges \
+  --memory 512m \
+  guacamole/guacd:1.6.0 /opt/guacamole/sbin/guacd -b 127.0.0.1 -l 4822 -L info -f
+ExecStop=/usr/bin/docker stop screen-portal-guacd
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,31 @@
+[Unit]
+Description=screen-portal (web sign-in and live screen of one remote device)
+After=network-online.target screen-portal-guacd.service
+Wants=network-online.target screen-portal-guacd.service
+
+[Service]
+User=screen-portal
+Group=screen-portal
+WorkingDirectory=/opt/screen-portal
+EnvironmentFile=/etc/screen-portal/portal.env
+ExecStart=/usr/bin/node /opt/screen-portal/server.js
+Restart=always
+RestartSec=3
+
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

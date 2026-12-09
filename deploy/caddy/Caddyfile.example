@@ -1,0 +1,20 @@
+# HTTPS front for screen-portal. Replace the host name.
+# Caddy passes WebSocket upgrades (the /guac screen stream) without extra settings.
+
+screen.example.com {
+	encode zstd gzip
+
+	# Large uploads: match MAX_UPLOAD_MB (plus a little for the form wrapper).
+	request_body {
+		max_size 2100MB
+	}
+
+	reverse_proxy 127.0.0.1:8090 {
+		# The screen stream is long-lived and uploads can be slow.
+		flush_interval -1
+		transport http {
+			read_timeout 0
+			write_timeout 0
+		}
+	}
+}

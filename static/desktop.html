@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Live screen</title>
+<link rel="stylesheet" href="/assets/portal.css">
+</head>
+<body class="desktop">
+  <div id="bar">
+    <span id="dot"></span>
+    <span id="title">Remote device</span>
+    <span id="status">Connecting…</span>
+    <span class="spacer"></span>
+    <button class="tb" id="btn-menu" type="button" aria-expanded="false" aria-controls="actions">Menu</button>
+    <div id="actions">
+      <button class="tb" id="btn-files" type="button" title="Browse and transfer files">Files</button>
+      <button class="tb" id="btn-cad" type="button" title="Send Ctrl+Alt+Del">Ctrl+Alt+Del</button>
+      <button class="tb" id="btn-full" type="button" title="Switch full screen on or off">Full screen</button>
+      <form id="logout" method="post" action="/logout">
+        <button class="tb danger" id="btn-logout" type="submit" title="Sign out">Sign out</button>
+      </form>
+    </div>
+  </div>
+  <div id="stage"><div id="display"></div></div>
+
+  <aside id="files">
+    <div class="head">
+      <span class="ttl">Files</span>
+      <span class="spacer"></span>
+      <button class="mini" id="files-home" type="button" title="Home folder">⌂</button>
+      <button class="mini" id="files-up" type="button" title="Up a folder">↩</button>
+      <button class="mini" id="files-refresh" type="button" title="Refresh">⟳</button>
+      <button class="mini" id="files-close" type="button" title="Close">✕</button>
+    </div>
+    <div id="fpath">/</div>
+    <ul id="filelist"><li class="muted">Connect to browse files.</li></ul>
+    <div class="foot">
+      <span class="hint">Click a file to download it. Drag files onto the window, or press Upload, to send them to the folder shown above (the upload folder when this panel is closed).</span>
+      <button id="btn-upload" type="button">Upload</button>
+    </div>
+  </aside>
+
+  <div id="drop">Drop to send to the device</div>
+
+  <div id="overlay">
+    <div class="spin" id="spin"></div>
+    <div id="ovmsg">Connecting…</div>
+    <div id="ovsub">Starting the session</div>
+    <button id="retry" type="button" class="hidden">Reconnect</button>
+  </div>
+
+  <div id="toasts"></div>
+  <input id="fileinput" type="file" multiple class="hidden">
+
+  <script src="/assets/guacamole-common.js"></script>
+  <script src="/assets/desktop.js"></script>
+</body>
+</html>
