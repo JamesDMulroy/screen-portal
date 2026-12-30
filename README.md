@@ -51,7 +51,7 @@ anything else that offers VNC, RDP or SSH.
 ## Set up
 
 ```sh
-git clone <this repository> /opt/screen-portal
+git clone https://git.summitflux.com/summitflux-engineering/screen-portal.git /opt/screen-portal
 cd /opt/screen-portal
 npm ci --omit=dev
 cp .env.example /etc/screen-portal/env     # then chmod 600 and fill it in
